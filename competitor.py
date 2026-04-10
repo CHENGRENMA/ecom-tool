@@ -18,12 +18,36 @@ def save_data(df):
     df.to_csv(SAVE_FILE, index=False, encoding='utf-8-sig')
 
 def show_competitor():
-    st.header("竞品监控")
+    st.markdown("""
+    <style>
+        .competitor-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E8EEF4;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .section-title {
+            color: #1A3A5C;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #E8EEF4;
+        }
+        .price-up { color: #E74C3C; font-weight: 600; }
+        .price-down { color: #27AE60; font-weight: 600; }
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown('<p class="section-title">📊 录入竞品数据</p>', unsafe_allow_html=True)
+    
 
     df = load_data()
 
     # 录入区域
-    st.subheader("录入竞品数据")
+  
 
     col1, col2 = st.columns(2)
 
@@ -53,11 +77,13 @@ def show_competitor():
             st.success(f"已保存：{name}")
 
     # 历史记录展示
-    st.subheader("历史记录")
+   
 
     if df.empty:
         st.info("暂无记录，请先录入竞品数据")
     else:
+        st.markdown('<p class="section-title">📋 历史记录</p>', unsafe_allow_html=True)
+
         st.dataframe(df, use_container_width=True)
 
         # 选择要对比的竞品

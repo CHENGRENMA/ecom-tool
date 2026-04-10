@@ -3,9 +3,47 @@ import pandas as pd
 import plotly.graph_objects as go
 
 def show_inventory():
-    st.header("库存计划")
+    st.markdown("""
+    <style>
+        .inventory-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E8EEF4;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .section-title {
+            color: #1A3A5C;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #E8EEF4;
+        }
+        .warning-card {
+            background-color: #FFF8F0;
+            border-left: 4px solid #E67E22;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+        }
+        .danger-card {
+            background-color: #FFF0F0;
+            border-left: 4px solid #E74C3C;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+        }
+        .success-card {
+            background-color: #F0FFF4;
+            border-left: 4px solid #27AE60;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+        }
+    </style>
+    """, unsafe_allow_html=True)
 
-    st.subheader("输入各节点库存")
+    st.markdown('<p class="section-title">📦 库存节点输入</p>', unsafe_allow_html=True)
+   
 
     col1, col2 = st.columns(2)
 
